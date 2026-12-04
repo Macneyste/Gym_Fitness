@@ -1,0 +1,38 @@
+{
+  "name": "@gymhage/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db": "tsx scripts/dev-db.ts",
+    "dev": "tsx watch src/server.ts",
+    "seed": "tsx scripts/seed.ts",
+    "make-admin": "tsx scripts/make-admin.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "esbuild src/server.ts scripts/seed.ts scripts/make-admin.ts --bundle --platform=node --format=esm --target=node22 --outdir=dist --entry-names=[name] --packages=external --alias:@gymhage/contracts=../../packages/contracts/src/index.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@gymhage/contracts": "^0.1.0",
+    "argon2": "^0.45.2",
+    "connect-mongo": "^6.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "mongoose": "^9.13.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "esbuild": "^0.28.2",
+    "mongodb-memory-server": "^11.4.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}

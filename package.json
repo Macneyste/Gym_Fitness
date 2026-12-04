@@ -1,0 +1,29 @@
+{
+  "name": "gymhage",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "db": "npm run db -w @gymhage/api",
+    "dev:api": "npm run dev -w @gymhage/api",
+    "dev:web": "npm run dev -w @gymhage/web",
+    "dev": "concurrently -k -n db,api,web \"npm run db\" \"npm run dev:api\" \"npm run dev:web\"",
+    "seed": "npm run seed -w @gymhage/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start -w @gymhage/api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0",
+    "typescript": "~6.0"
+  }
+}
