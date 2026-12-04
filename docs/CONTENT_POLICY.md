@@ -16,4 +16,4 @@ No images or videos are included. Missing media is stated as missing.
 - No diagnosis, rehabilitation plans, medical diets or guaranteed outcomes.
 - No fabricated testimonials, numbers, partners or certifications.
 - Keep familiar English exercise names next to Somali explanations.
-- Food data (later): verify licence, keep source IDs and attribution, label estimates.
+- Food data: USDA FoodData Central (CC0) with source IDs; label estimates. Recipes are unreviewed drafts.

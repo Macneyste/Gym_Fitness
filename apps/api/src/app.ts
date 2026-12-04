@@ -10,6 +10,7 @@ import type { Mailer } from './lib/mail.ts';
 import { csrfProtection } from './lib/security.ts';
 import { adminRoutes } from './routes/admin.ts';
 import { authRoutes } from './routes/auth.ts';
+import { nutritionRoutes } from './routes/nutrition.ts';
 import { trainingRoutes } from './routes/training.ts';
 
 export function createApp({ config, store, mailer }: { config: Config; store: Store; mailer: Mailer }) {
@@ -42,6 +43,7 @@ export function createApp({ config, store, mailer }: { config: Config; store: St
   api.use('/auth', authRoutes(config, mailer));
   api.use('/admin', adminRoutes());
   api.use(trainingRoutes());
+  api.use(nutritionRoutes());
   api.use(() => {
     throw notFound();
   });

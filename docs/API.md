@@ -28,8 +28,18 @@ Codes: `validation_failed` 400, `unauthenticated` 401, `csrf_failed` / `bad_orig
 | GET `/admin/overview` | admin | counts |
 | GET `/api/health` (no `/v1`) | none | `{ok}` |
 
-Planned, not built: foods, recipes, nutrition-targets, meal-logs, weight-logs, check-ins, sync (guest upload),
-admin content, export and deletion.
+| GET `/foods`, `/recipes`, `/recipes/:id` | none | published catalogue with computed nutrition |
+| GET, PUT `/allergies` | member | `{allergies}` |
+| GET `/nutrition-targets/current` | member | `{target, proposal}` |
+| POST `/nutrition-targets` | member | `{target, refusal}` |
+| POST `/nutrition-targets/proposal/accept` or `/dismiss` | member | applies or hides the proposal |
+| GET `/meal-logs?from&to` | member | entries |
+| POST `/meal-logs` `{clientId,date,meal,kind,refId,grams}` | member | idempotent on `clientId`; nutrients computed by the server |
+| DELETE `/meal-logs/:id` | owner | 204 |
+| GET, PUT `/weight-logs`; DELETE `/weight-logs/:date` | member | one entry per date; GET includes `trend` |
+| GET, PUT `/check-ins` | member | one per `weekStart` |
+
+Planned, not built: sync (guest upload), admin content, export and deletion.
 
 ## Examples
 

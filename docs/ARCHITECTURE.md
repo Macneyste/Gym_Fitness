@@ -35,6 +35,10 @@ built web app. No CORS headers are sent.
 | exercises | unique slug `id`, status, version |
 | programtemplates | unique `templateId` |
 | userplans | snapshot of the generated plan; one active per user (partial unique index) |
+| foods, recipes | published catalogue; recipe nutrition is computed on read |
+| nutritiontargets | history of calculations with inputs and formula version |
+| meallogs | nutrient snapshot; unique `userId + clientId` |
+| weightlogs, weeklycheckins | unique per user and date / week |
 | workoutsessions | bounded embedded exercises and sets; one open per user (partial unique index) |
 
 A workout session copies its targets from the plan, so later plan edits do not rewrite history.

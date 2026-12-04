@@ -28,9 +28,10 @@ unfinished controls.
 - Adults only. Collect only what a feature needs.
 - Missed workouts are never stacked into a catch-up day.
 
-## Current behaviour (Milestones 1-2)
+## Current behaviour (Milestones 1-3)
+- Nutrition: see [NUTRITION.md](NUTRITION.md). Body measurements and allergies are asked on the Meals tab only.
 - Onboarding collects language, adult confirmation, goal, experience, 2-4 weekdays, session length, equipment and
-  excluded movements. Body measurements, food preferences and allergies will be asked with nutrition.
+  excluded movements. Food preferences beyond allergies are not collected yet.
 - The goal is stored but does not yet change the training plan.
 - Plans: beginner 2 sets, intermediate 3; rep range 8-12 (core 6-12); 30/45/60 minutes cap 4/5/6 exercises.
   Slots without a compatible exercise are reported, not filled.

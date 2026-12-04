@@ -34,7 +34,7 @@ async function raw<T>(method: string, path: string, body?: unknown): Promise<T> 
   return data as T;
 }
 
-export async function api<T>(method: 'GET' | 'POST' | 'PUT', path: string, body?: unknown): Promise<T> {
+export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
   if (method !== 'GET' && !csrf) await raw('GET', '/auth/session');
   try {
     return await raw<T>(method, path, body);

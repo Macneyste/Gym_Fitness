@@ -11,7 +11,9 @@ import { api, forgetCsrf, type SessionInfo } from '../lib/api.ts';
 import { clearDrafts, unsyncedCount } from '../lib/drafts.ts';
 import { useI18n } from '../lib/i18n.tsx';
 import { useCurrentPlan, useExercises, useHistory, useProgress } from '../lib/queries.ts';
+import { MealSummary } from './Meals.tsx';
 import { PlanView, weekdayNames } from './PlanView.tsx';
+import { Body } from './Body.tsx';
 
 function useStartWorkout() {
   const navigate = useNavigate();
@@ -73,6 +75,7 @@ export function Dashboard() {
           <Link className="inline-block py-2 underline" to="/app/progress">{t('progress')}</Link>
         </Card>
       )}
+      <MealSummary />
       {history.data && (
         <Card>
           <h2>{t('history')}</h2>
@@ -142,7 +145,7 @@ export function History() {
   );
 }
 
-function Chart({ label, points }: { label: string; points: { date: string; value: number }[] }) {
+export function Chart({ label, points }: { label: string; points: { date: string; value: number }[] }) {
   const values = points.map((p) => p.value);
   const min = Math.min(...values);
   const span = Math.max(...values) - min || 1;
@@ -189,6 +192,7 @@ export function ProgressPage() {
         <Card><p className="text-sm text-muted">{t('totalCompleted')}</p><p className="text-3xl font-extrabold" data-testid="total-completed">{p.totalCompleted}</p></Card>
         <Card><p className="text-sm text-muted">{t('thisWeek')}</p><p className="text-3xl font-extrabold">{p.completedLast7Days}<span className="text-base font-normal text-muted"> / {p.plannedPerWeek}</span></p></Card>
       </div>
+      <Body />
       <h2>{t('byExercise')}</h2>
       {p.exercises.length === 0 && <p className="text-muted">{t('noHistory')}</p>}
       {p.exercises.map((x) => <ExerciseProgress key={x.exerciseId} name={exercises.data?.find((e) => e.id === x.exerciseId)?.name ?? x.exerciseId} points={x.points} />)}

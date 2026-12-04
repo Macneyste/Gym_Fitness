@@ -3,8 +3,8 @@
 Workout guidance for adults who train without a personal coach. Somali by default, English as an alternative.
 MERN: MongoDB + Mongoose, Express + TypeScript, React + Vite.
 
-**Status: Milestones 1 and 2 of 6.** The workout loop works end to end. Meals, admin screens, the full public site,
-PWA/offline reload and data export/deletion are **not built yet**. See [the plan](docs/IMPLEMENTATION_PLAN.md).
+**Status: Milestones 1 to 3 of 6.** Workouts, meals, body weight and weekly check-ins work end to end. Admin screens,
+the full public site, PWA/offline reload and data export/deletion are **not built yet**. See [the plan](docs/IMPLEMENTATION_PLAN.md).
 
 > Exercise guidance, program templates and Somali text are **unreviewed drafts**. A qualified coach and a Somali
 > translator need to review them before real users rely on them.
@@ -46,7 +46,7 @@ Password reset mail is written to `apps/api/.dev-mail/`. No real email is sent.
 ## Documentation
 
 [Product spec](docs/PRODUCT_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Plan](docs/IMPLEMENTATION_PLAN.md) ·
-[API](docs/API.md) · [Content policy](docs/CONTENT_POLICY.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
+[API](docs/API.md) · [Nutrition](docs/NUTRITION.md) · [Content policy](docs/CONTENT_POLICY.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
 
 ## Known limitations
 
@@ -56,6 +56,8 @@ Password reset mail is written to `apps/api/.dev-mail/`. No real email is sent.
 - No email verification and no production email provider.
 - No account export or deletion yet. Do not collect real users' data before this exists.
 - No exercise images or videos; text guidance only.
+- Meal logging needs a connection. Recipes and food values are unreviewed estimates.
+- Allergy filtering depends on a short allergen list; users must still check labels.
 - Rate limits are held in memory (single API instance only).
 - No rest-timer notifications.
 - Browser storage can be cleared or evicted, which loses unsynced entries.

@@ -17,7 +17,7 @@ const M = {
   how2: ['Hel qorshe leh sababaha loo doortay.', 'Get a plan that explains why it was chosen.'],
   how3: ['Raac hagidda, diiwaan geli culayska iyo jeerarka.', 'Follow the guidance and record weight and reps.'],
   how4: ['Eeg horumarkaaga dhabta ah.', 'Review your actual progress.'],
-  early: ['Nooc hore: cuntada iyo habka offline-ka buuxa weli ma diyaarsana.', 'Early version: meals and full offline use are not available yet.'],
+  early: ['Nooc hore: habka offline-ka buuxa weli ma diyaarsana.', 'Early version: full offline use is not available yet.'],
 
   email: ['Email', 'Email'], password: ['Furaha sirta', 'Password'], newPassword: ['Fure cusub', 'New password'], name: ['Magaca', 'Name'],
   passwordHint: ['Ugu yaraan 10 xaraf.', 'At least 10 characters.'],
@@ -81,6 +81,28 @@ const M = {
   topWeight: ['Culayska ugu sarreeya (kg)', 'Top weight (kg)'], totalReps: ['Wadarta jeerarka', 'Total reps'], date: ['Taariikh', 'Date'],
   unsyncedLogout: ['Waxaa jira xog aan weli la kaydin. Ka bixiddu way tirtiraysaa. Ma sii wadaa?', 'Some workout data has not synced. Signing out deletes it. Continue?'],
   changePassword: ['Beddel furaha sirta', 'Change password'], currentPassword: ['Furaha hadda', 'Current password'], saved: ['Waa la beddelay.', 'Updated.'],
+
+  meals: ['Cunto', 'Meals'], target: ['Bartilmaameedka maalinta (qiyaas)', 'Daily target (estimate)'], setTarget: ['Xisaabi bartilmaameed', 'Calculate a target'], recalc: ['Dib u xisaabi', 'Recalculate'],
+  targetWhy: ['Xogtan waxaa loo isticmaalaa qiyaasta tamarta oo keliya. Waa qiyaas, ma aha dammaanad.', 'These details are used only to estimate energy needs. It is an estimate, not a guarantee.'],
+  sex: ['Jinsiga (qaacidada)', 'Sex (used by the formula)'], female: ['Dheddig', 'Female'], male: ['Lab', 'Male'], age: ['Da’da', 'Age'], height: ['Dhererka (cm)', 'Height (cm)'], bodyWeight: ['Miisaanka (kg)', 'Body weight (kg)'],
+  activity: ['Dhaqdhaqaaqa maalinlaha', 'Daily activity'], sedentary: ['Fadhi badan', 'Mostly sitting'], light: ['Fudud', 'Light'], moderate: ['Dhexdhexaad', 'Moderate'], very: ['Aad u firfircoon', 'Very active'],
+  care: ['Uur, naas-nuujin, walaac la xiriira cunto-cunidda, ama xaalad caafimaad ayaa i khuseysa', 'Pregnancy, breastfeeding, eating-disorder concerns, or a medical condition applies to me'],
+  checkValues: ['Hubi tirooyinka (da’ 18–80).', 'Check the numbers (age 18–80).'],
+  calculation: ['Sida loo xisaabiyay', 'How this was calculated'], calculatedOn: ['La xisaabiyay', 'Calculated'],
+  kcal: ['kcal', 'kcal'], protein: ['Borotiin', 'Protein'], carbs: ['Karbohaydrayt', 'Carbs'], fat: ['Dufan', 'Fat'],
+  accept: ['Aqbal', 'Accept'], decline: ['Diid', 'Decline'], proposal: ['Isbeddel la soo jeediyay', 'Suggested change'],
+  allergies: ['Xasaasiyadda', 'Allergies'], allergiesWhy: ['Cuntooyinka ay ku jiraan waa la qarinayaa. Had iyo jeer hubi baakadda.', 'Foods containing these are hidden. Always check labels yourself.'],
+  egg: ['Ukun', 'Egg'], milk: ['Caano', 'Milk'], fish: ['Kalluun', 'Fish'], gluten: ['Gluten', 'Gluten'], peanut: ['Laws', 'Peanut'], contains: ['Waxaa ku jira', 'Contains'],
+  logFood: ['Diiwaan geli cunto', 'Log food'], food: ['Cunto ama recipe', 'Food or recipe'], recipes: ['Cuntooyinka la kariyo', 'Recipes'], foods: ['Cuntooyin', 'Foods'], choose: ['Dooro…', 'Choose…'],
+  grams: ['Garaam', 'Grams'], mealSlot: ['Xilliga', 'Meal'], breakfast: ['Quraac', 'Breakfast'], lunch: ['Qado', 'Lunch'], dinner: ['Casho', 'Dinner'], snack: ['Cunto fudud', 'Snack'],
+  add: ['Ku dar', 'Add'], remove: ['Tirtir', 'Remove'], eatenToday: ['Maanta la diiwaan geliyay', 'Logged today'], nothingLogged: ['Weli waxba lama diiwaan gelin.', 'Nothing logged yet.'],
+  weekReview: ['Dib u eegista 7 maalmood', '7-day review'], daysLogged: ['Maalmo la diiwaan geliyay', 'Days logged'], avgLogged: ['Celceliska maalmaha la diiwaan geliyay', 'Average over logged days only'],
+  servings: ['Qaybaha', 'Servings'], serving: ['Hal qayb', 'One serving'], ingredients: ['Maaddooyinka', 'Ingredients'], cookedYield: ['Miisaanka kadib karinta (qiyaas)', 'Cooked yield (estimate)'], method: ['Habka', 'Method'],
+  estimated: ['Qiimayaasha waa qiyaaso aan jikada lagu tijaabin.', 'Values are estimates; recipes have not been kitchen-tested.'],
+  weightLog: ['Miisaanka jirka', 'Body weight'], save: ['Kaydi', 'Save'], average7: ['Celceliska 7 maalmood', '7-day average'], weeklyChange: ['Isbeddelka toddobaadkii', 'Change per week'],
+  needWeights: ['Isbeddelka waxaa loo baahan yahay ugu yaraan 8 cabbir oo 2 toddobaad ah.', 'A trend needs at least 8 weigh-ins over 2 weeks.'],
+  checkIn: ['Qiimeynta toddobaadka', 'Weekly check-in'], adherence: ['Raacitaanka qorshaha', 'Adherence'], energy: ['Tamarta', 'Energy'], hunger: ['Gaajada', 'Hunger'], recovery: ['Soo kabashada', 'Recovery'], trainingDifficulty: ['Adkaanta tababarka', 'Training difficulty'],
+  scale: ['1 = hooseeya, 5 = sarreeya', '1 = low, 5 = high'], goalNow: ['Yoolka hadda', 'Current goal'],
 } satisfies Record<string, [string, string]>;
 
 export type Key = keyof typeof M;

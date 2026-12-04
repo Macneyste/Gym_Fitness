@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { SessionState, WorkoutSession } from '@gymhage/contracts';
 import { createApp } from '../src/app.ts';
 import { loadConfig } from '../src/config.ts';
-import { UserModel } from '../src/models/index.ts';
+import { FoodModel, UserModel } from '../src/models/index.ts';
 import { seedContent } from '../src/seed/run.ts';
 
 let mongo: MongoMemoryServer;
@@ -39,7 +39,7 @@ const password = 'a-long-test-password';
 async function client() {
   const agent = request.agent(app);
   let token = (await agent.get('/api/v1/auth/session')).body.csrfToken as string;
-  const send = async (method: 'post' | 'put', url: string, body?: object) => {
+  const send = async (method: 'post' | 'put' | 'delete', url: string, body?: object) => {
     const res = await agent[method](`/api/v1${url}`).set('x-csrf-token', token).send(body);
     if (res.body.csrfToken) token = res.body.csrfToken;
     return res;
@@ -153,5 +153,45 @@ describe('workout flow', () => {
     const next: WorkoutSession = (await a.send('post', '/workout-sessions', { dayIndex: 0 })).body.session;
     expect(next.exercises[0]!.suggestion).toMatchObject({ kind: 'increase', weightKg: 12.5 });
     expect(next.exercises[0]!.previous?.sets).toHaveLength(2);
+  });
+});
+
+describe('nutrition, weight and check-ins', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const body = { sex: 'female', age: 28, heightCm: 165, weightKg: 62, activity: 'light', goal: 'maintenance', needsIndividualCare: false };
+
+  it('stores targets, keeps food snapshots and isolates users', async () => {
+    const a = await member('food-a@example.test');
+    const b = await member('food-b@example.test');
+    expect((await a.send('post', '/nutrition-targets', { ...body, age: 16 })).status).toBe(400);
+    expect((await a.send('post', '/nutrition-targets', { ...body, needsIndividualCare: true })).body.target).toBeNull();
+    expect((await a.send('post', '/nutrition-targets', body)).body.target.formulaVersion).toBe('msj-1');
+    expect((await b.get('/nutrition-targets/current')).body.target).toBeNull();
+
+    const log = { clientId: randomUUID(), date: today, meal: 'lunch', kind: 'food', refId: 'banana', grams: 200 };
+    expect((await a.send('post', '/meal-logs', { ...log, nutrients: { kcal: 1 } })).status).toBe(400);
+    const first = await a.send('post', '/meal-logs', log);
+    expect(first.body.item.nutrients.kcal).toBe(178);
+    expect((await a.send('post', '/meal-logs', log)).body.item.id).toBe(first.body.item.id);
+
+    await FoodModel.updateOne({ id: 'banana' }, { 'per100g.kcal': 999 });
+    const items = (await a.get(`/meal-logs?from=${today}&to=${today}`)).body.items;
+    expect(items).toHaveLength(1);
+    expect(items[0].nutrients.kcal).toBe(178);
+
+    expect((await b.get(`/meal-logs?from=${today}&to=${today}`)).body.items).toEqual([]);
+    expect((await b.send('delete', `/meal-logs/${items[0].id}`)).status).toBe(404);
+    expect((await a.send('delete', `/meal-logs/${items[0].id}`)).status).toBe(204);
+
+    await a.send('put', '/weight-logs', { date: today, weightKg: 62 });
+    await a.send('put', '/weight-logs', { date: today, weightKg: 61.5 });
+    expect((await a.get('/weight-logs')).body.items).toEqual([{ date: today, weightKg: 61.5 }]);
+    expect((await b.get('/weight-logs')).body.items).toEqual([]);
+    expect((await a.send('put', '/weight-logs', { date: '2999-01-01', weightKg: 60 })).status).toBe(400);
+
+    const checkIn = { weekStart: today, adherence: 4, energy: 3, hunger: 2, recovery: 4, difficulty: 3, note: '' };
+    expect((await a.send('put', '/check-ins', checkIn)).status).toBe(200);
+    expect((await a.get('/check-ins')).body.items).toHaveLength(1);
+    expect((await a.send('post', '/nutrition-targets/proposal/accept')).status).toBe(409);
   });
 });

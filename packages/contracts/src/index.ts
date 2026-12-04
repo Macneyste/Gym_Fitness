@@ -180,3 +180,72 @@ export type Progress = {
   plannedPerWeek: number;
   exercises: { exerciseId: string; points: { date: string; topWeightKg: number | null; totalReps: number }[] }[];
 };
+
+// ---------- nutrition, weight and check-ins ----------
+export const ALLERGENS = ['egg', 'milk', 'fish', 'gluten', 'peanut'] as const;
+export const SEXES = ['female', 'male'] as const;
+export const ACTIVITY = ['sedentary', 'light', 'moderate', 'very'] as const;
+export const MEALS = ['breakfast', 'lunch', 'dinner', 'snack'] as const;
+export type Allergen = (typeof ALLERGENS)[number];
+export type Meal = (typeof MEALS)[number];
+
+/** Calendar date in the user's own timezone. */
+export const dateSchema = z.iso.date();
+
+export const nutritionInputSchema = z.strictObject({
+  sex: z.enum(SEXES),
+  age: z.number().int().min(18).max(80),
+  heightCm: z.number().min(120).max(230),
+  weightKg: z.number().min(35).max(250),
+  activity: z.enum(ACTIVITY),
+  goal: z.enum(GOALS),
+  /** pregnancy, breastfeeding, eating-disorder concerns or a condition needing individual care */
+  needsIndividualCare: z.boolean(),
+});
+export type NutritionInput = z.infer<typeof nutritionInputSchema>;
+
+export const allergiesSchema = z.strictObject({ allergies: z.array(z.enum(ALLERGENS)).refine(unique) });
+
+export const mealLogSchema = z.strictObject({
+  clientId: z.uuid(),
+  date: dateSchema,
+  meal: z.enum(MEALS),
+  kind: z.enum(['food', 'recipe']),
+  refId: slug,
+  grams: z.number().min(1).max(3000),
+});
+export type MealLogInput = z.infer<typeof mealLogSchema>;
+
+export const weightSchema = z.strictObject({ date: dateSchema, weightKg: z.number().min(30).max(300) });
+const score = z.number().int().min(1).max(5);
+export const checkInSchema = z.strictObject({
+  weekStart: dateSchema,
+  adherence: score, energy: score, hunger: score, recovery: score, difficulty: score,
+  note: z.string().max(500),
+});
+export type CheckIn = z.infer<typeof checkInSchema>;
+export const rangeQuery = z.object({ from: dateSchema, to: dateSchema });
+
+export type Nutrients = { kcal: number; protein: number; carbs: number; fat: number };
+export type Food = {
+  id: string; name: string; nameSo: string; allergens: Allergen[]; per100g: Nutrients;
+  source: string; sourceId: string; sourceName: string;
+};
+export type Recipe = {
+  id: string; name: string; nameSo: string;
+  ingredients: { foodId: string; grams: number; swap: Text | null }[];
+  cookedYieldGrams: number; servingGrams: number; steps: Text[];
+  allergens: Allergen[]; per100g: Nutrients; perServing: Nutrients;
+};
+export type NutritionTarget = {
+  id: string; calculatedAt: string; formulaVersion: string; inputs: Omit<NutritionInput, 'needsIndividualCare'>;
+  bmr: number; maintenanceKcal: number; adjustmentKcal: number; targets: Nutrients; assumptions: Text[];
+};
+export type Proposal = { changeKcal: number; newKcal: number; reason: Text } | null;
+export type MealLog = Omit<MealLogInput, 'clientId'> & { id: string; name: string; nutrients: Nutrients };
+export type WeightTrend = {
+  average7: number | null;
+  /** change per week as a percentage of body weight; null without enough data */
+  weeklyPercent: number | null;
+  entries: number;
+};

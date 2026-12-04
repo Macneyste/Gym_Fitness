@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router';
 import { AppLayout, PublicLayout } from './components/Layout.tsx';
 import { ForgotPassword, Login, Register, ResetPassword } from './pages/Auth.tsx';
 import { ExerciseDetail, ExerciseList } from './pages/Exercises.tsx';
+import { Meals, RecipePage } from './pages/Meals.tsx';
 import { Dashboard, History, ProfilePage, ProgressPage, WorkoutPlan } from './pages/Member.tsx';
 import { Onboarding } from './pages/Onboarding.tsx';
 import { Landing, NotFound } from './pages/Public.tsx';
@@ -29,6 +30,8 @@ export function App() {
         <Route path="workouts/history" element={<History />} />
         <Route path="exercises" element={<ExerciseList base="/app/exercises" />} />
         <Route path="exercises/:id" element={<ExerciseDetail base="/app/exercises" />} />
+        <Route path="meals" element={<Meals />} />
+        <Route path="meals/recipes/:id" element={<RecipePage />} />
         <Route path="progress" element={<ProgressPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="settings" element={<Navigate to="/app/profile" replace />} />
